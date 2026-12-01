@@ -1,0 +1,431 @@
+{
+  "version": 4,
+  "reglas": [
+    {
+      "nombre": "Partida 1 con sala asignada",
+      "condiciones": [
+        {
+          "variable": "sala_p1_asignada",
+          "operador": "==",
+          "valor": true
+        }
+      ],
+      "impacto": 20,
+      "recomendacion": ""
+    },
+    {
+      "nombre": "Partida 1 sin sala",
+      "condiciones": [
+        {
+          "variable": "sala_p1_asignada",
+          "operador": "==",
+          "valor": false
+        }
+      ],
+      "impacto": -30,
+      "recomendacion": "La partida 1 no tiene sala: registrar una sala en su turno o mover un equipo de turno."
+    },
+    {
+      "nombre": "Partida 2 con sala asignada",
+      "condiciones": [
+        {
+          "variable": "sala_p2_asignada",
+          "operador": "==",
+          "valor": true
+        }
+      ],
+      "impacto": 20,
+      "recomendacion": ""
+    },
+    {
+      "nombre": "Partida 2 sin sala",
+      "condiciones": [
+        {
+          "variable": "sala_p2_asignada",
+          "operador": "==",
+          "valor": false
+        }
+      ],
+      "impacto": -30,
+      "recomendacion": "La partida 2 no tiene sala: registrar una sala en su turno o mover un equipo de turno."
+    },
+    {
+      "nombre": "Sala 1 con menos de 6 PCs (no funciona)",
+      "condiciones": [
+        {
+          "variable": "pcs_sala1",
+          "operador": "<",
+          "valor": 6
+        }
+      ],
+      "impacto": -150,
+      "recomendacion": "La sala 1 tiene menos de 6 PCs: no funciona, hacen falta como minimo 6."
+    },
+    {
+      "nombre": "Sala 1 con 6 a 9 PCs",
+      "condiciones": [
+        {
+          "variable": "pcs_sala1",
+          "operador": ">=",
+          "valor": 6
+        },
+        {
+          "variable": "pcs_sala1",
+          "operador": "<",
+          "valor": 10
+        }
+      ],
+      "impacto": -10,
+      "recomendacion": "La sala 1 tiene entre 6 y 9 PCs: funciona pero queda justa, sumar PCs hasta llegar a 10."
+    },
+    {
+      "nombre": "Sala 1 con exactamente 10 PCs",
+      "condiciones": [
+        {
+          "variable": "pcs_sala1",
+          "operador": "==",
+          "valor": 10
+        }
+      ],
+      "impacto": 25,
+      "recomendacion": ""
+    },
+    {
+      "nombre": "Sala 1 con mas de 10 PCs",
+      "condiciones": [
+        {
+          "variable": "pcs_sala1",
+          "operador": ">",
+          "valor": 10
+        }
+      ],
+      "impacto": 15,
+      "recomendacion": "La sala 1 tiene mas de 10 PCs: alcanza con 10, las demas quedan sin uso."
+    },
+    {
+      "nombre": "Sala 2 con menos de 6 PCs (no funciona)",
+      "condiciones": [
+        {
+          "variable": "pcs_sala2",
+          "operador": "<",
+          "valor": 6
+        }
+      ],
+      "impacto": -150,
+      "recomendacion": "La sala 2 tiene menos de 6 PCs: no funciona, hacen falta como minimo 6."
+    },
+    {
+      "nombre": "Sala 2 con 6 a 9 PCs",
+      "condiciones": [
+        {
+          "variable": "pcs_sala2",
+          "operador": ">=",
+          "valor": 6
+        },
+        {
+          "variable": "pcs_sala2",
+          "operador": "<",
+          "valor": 10
+        }
+      ],
+      "impacto": -10,
+      "recomendacion": "La sala 2 tiene entre 6 y 9 PCs: funciona pero queda justa, sumar PCs hasta llegar a 10."
+    },
+    {
+      "nombre": "Sala 2 con exactamente 10 PCs",
+      "condiciones": [
+        {
+          "variable": "pcs_sala2",
+          "operador": "==",
+          "valor": 10
+        }
+      ],
+      "impacto": 25,
+      "recomendacion": ""
+    },
+    {
+      "nombre": "Sala 2 con mas de 10 PCs",
+      "condiciones": [
+        {
+          "variable": "pcs_sala2",
+          "operador": ">",
+          "valor": 10
+        }
+      ],
+      "impacto": 15,
+      "recomendacion": "La sala 2 tiene mas de 10 PCs: alcanza con 10, las demas quedan sin uso."
+    },
+    {
+      "nombre": "Las dos partidas comparten sala",
+      "condiciones": [
+        {
+          "variable": "salas_compartidas",
+          "operador": "==",
+          "valor": true
+        }
+      ],
+      "impacto": -45,
+      "recomendacion": "Las dos partidas usan la misma sala: separarlas en salas distintas o en turnos distintos."
+    },
+    {
+      "nombre": "Cada partida tiene su propia sala",
+      "condiciones": [
+        {
+          "variable": "salas_compartidas",
+          "operador": "==",
+          "valor": false
+        }
+      ],
+      "impacto": 10,
+      "recomendacion": ""
+    },
+    {
+      "nombre": "Equipo 1 con menos de 6 jugadores",
+      "condiciones": [
+        {
+          "variable": "jugadores_equipo1",
+          "operador": "<",
+          "valor": 6
+        }
+      ],
+      "impacto": -150,
+      "recomendacion": "El equipo 1 tiene menos de 6 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."
+    },
+    {
+      "nombre": "Equipo 1 con mas de 10 jugadores",
+      "condiciones": [
+        {
+          "variable": "jugadores_equipo1",
+          "operador": ">",
+          "valor": 10
+        }
+      ],
+      "impacto": -150,
+      "recomendacion": "El equipo 1 tiene mas de 10 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."
+    },
+    {
+      "nombre": "Equipo 2 con menos de 6 jugadores",
+      "condiciones": [
+        {
+          "variable": "jugadores_equipo2",
+          "operador": "<",
+          "valor": 6
+        }
+      ],
+      "impacto": -150,
+      "recomendacion": "El equipo 2 tiene menos de 6 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."
+    },
+    {
+      "nombre": "Equipo 2 con mas de 10 jugadores",
+      "condiciones": [
+        {
+          "variable": "jugadores_equipo2",
+          "operador": ">",
+          "valor": 10
+        }
+      ],
+      "impacto": -150,
+      "recomendacion": "El equipo 2 tiene mas de 10 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."
+    },
+    {
+      "nombre": "Equipo 3 con menos de 6 jugadores",
+      "condiciones": [
+        {
+          "variable": "jugadores_equipo3",
+          "operador": "<",
+          "valor": 6
+        }
+      ],
+      "impacto": -150,
+      "recomendacion": "El equipo 3 tiene menos de 6 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."
+    },
+    {
+      "nombre": "Equipo 3 con mas de 10 jugadores",
+      "condiciones": [
+        {
+          "variable": "jugadores_equipo3",
+          "operador": ">",
+          "valor": 10
+        }
+      ],
+      "impacto": -150,
+      "recomendacion": "El equipo 3 tiene mas de 10 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."
+    },
+    {
+      "nombre": "Equipo 4 con menos de 6 jugadores",
+      "condiciones": [
+        {
+          "variable": "jugadores_equipo4",
+          "operador": "<",
+          "valor": 6
+        }
+      ],
+      "impacto": -150,
+      "recomendacion": "El equipo 4 tiene menos de 6 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."
+    },
+    {
+      "nombre": "Equipo 4 con mas de 10 jugadores",
+      "condiciones": [
+        {
+          "variable": "jugadores_equipo4",
+          "operador": ">",
+          "valor": 10
+        }
+      ],
+      "impacto": -150,
+      "recomendacion": "El equipo 4 tiene mas de 10 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."
+    },
+    {
+      "nombre": "Ambas salas con 6 a 9 PCs",
+      "condiciones": [
+        {
+          "variable": "pcs_sala1",
+          "operador": ">=",
+          "valor": 6
+        },
+        {
+          "variable": "pcs_sala1",
+          "operador": "<",
+          "valor": 10
+        },
+        {
+          "variable": "pcs_sala2",
+          "operador": ">=",
+          "valor": 6
+        },
+        {
+          "variable": "pcs_sala2",
+          "operador": "<",
+          "valor": 10
+        }
+      ],
+      "impacto": -5,
+      "recomendacion": "Las dos salas tienen entre 6 y 9 PCs: funcionan, pero conviene llegar a 10 en las dos."
+    },
+    {
+      "nombre": "Ninguna partida tiene sala",
+      "condiciones": [
+        {
+          "variable": "sala_p1_asignada",
+          "operador": "==",
+          "valor": false
+        },
+        {
+          "variable": "sala_p2_asignada",
+          "operador": "==",
+          "valor": false
+        }
+      ],
+      "impacto": -20,
+      "recomendacion": "Ninguna partida tiene sala: el torneo no se puede realizar hasta registrar salas en los turnos de los equipos."
+    },
+    {
+      "nombre": "Partida 1 con 18 o mas jugadores en una sala con menos de 10 PCs",
+      "condiciones": [
+        {
+          "variable": "sala_p1_asignada",
+          "operador": "==",
+          "valor": true
+        },
+        {
+          "variable": "pcs_sala_partida1",
+          "operador": "<",
+          "valor": 10
+        },
+        {
+          "variable": "jugadores_partida1",
+          "operador": ">=",
+          "valor": 18
+        }
+      ],
+      "impacto": -10,
+      "recomendacion": "La partida 1 tiene 18 o mas jugadores y su sala tiene menos de 10 PCs: el plantel no entra completo, sumar PCs."
+    },
+    {
+      "nombre": "Partida 2 con 18 o mas jugadores en una sala con menos de 10 PCs",
+      "condiciones": [
+        {
+          "variable": "sala_p2_asignada",
+          "operador": "==",
+          "valor": true
+        },
+        {
+          "variable": "pcs_sala_partida2",
+          "operador": "<",
+          "valor": 10
+        },
+        {
+          "variable": "jugadores_partida2",
+          "operador": ">=",
+          "valor": 18
+        }
+      ],
+      "impacto": -10,
+      "recomendacion": "La partida 2 tiene 18 o mas jugadores y su sala tiene menos de 10 PCs: el plantel no entra completo, sumar PCs."
+    },
+    {
+      "nombre": "32 o mas jugadores y las dos salas con menos de 10 PCs",
+      "condiciones": [
+        {
+          "variable": "total_jugadores",
+          "operador": ">=",
+          "valor": 32
+        },
+        {
+          "variable": "pcs_sala1",
+          "operador": "<",
+          "valor": 10
+        },
+        {
+          "variable": "pcs_sala2",
+          "operador": "<",
+          "valor": 10
+        }
+      ],
+      "impacto": -10,
+      "recomendacion": "Hay 32 o mas jugadores en total y ninguna de las dos salas llega a 10 PCs: sumar PCs o reducir los planteles."
+    },
+    {
+      "nombre": "Score negativo (no se puede jugar)",
+      "etapa": 2,
+      "condiciones": [
+        {
+          "variable": "score",
+          "operador": "<",
+          "valor": 0
+        }
+      ],
+      "impacto": 0,
+      "recomendacion": "El score es negativo: no se puede jugar hasta resolver las recomendaciones anteriores."
+    },
+    {
+      "nombre": "Score mejorable (entre 0 y 98)",
+      "etapa": 2,
+      "condiciones": [
+        {
+          "variable": "score",
+          "operador": ">=",
+          "valor": 0
+        },
+        {
+          "variable": "score",
+          "operador": "<",
+          "valor": 99
+        }
+      ],
+      "impacto": 0,
+      "recomendacion": "El score esta entre 0 y 98: aplicando las recomendaciones anteriores se puede llegar a 99 o mas."
+    }
+  ],
+  "umbrales": [
+    [
+      99,
+      "Se puede jugar bien"
+    ],
+    [
+      0,
+      "Revisar"
+    ]
+  ],
+  "por_debajo": "No se puede jugar"
+}
