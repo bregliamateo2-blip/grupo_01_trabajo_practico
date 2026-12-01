@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Torneo de Valorant — Demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--dark:#0F1923;--dark2:#1B2733;--light:#ECE8E1;--paper:#F8F6F2;--red:#FF4655;--red2:#BD3944;--ok:#1E7A5A;--warn:#E8B44A;--muted:#5A6570}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--light);color:var(--dark)}
+h1,h2,h3,.o{font-family:Oswald,'Trebuchet MS',sans-serif;text-transform:uppercase;margin:0}
+header{background:var(--dark);color:var(--light);padding:18px 32px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+header h1{font-size:28px;letter-spacing:.04em}header h1 span{color:var(--red)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+nav button{background:transparent;border:0;color:#BFC6CC;font:600 15px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:10px 14px;cursor:pointer;border-bottom:3px solid transparent}
+nav button.on{color:var(--light);border-color:var(--red)}nav button:hover{color:#fff}
+.user{font-size:14px;color:#A9B3BB}
+main{max-width:1180px;margin:0 auto;padding:32px}
+.flow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px}
+.flow span{font:600 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:7px 12px;background:#D9D4CB;color:var(--muted)}
+.flow span.on{background:var(--dark);color:var(--light);box-shadow:inset 4px 0 var(--red)}
+.card{background:var(--paper);border-left:6px solid var(--red);padding:24px 28px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+input,select{width:100%;padding:10px 12px;border:2px solid #D3CEC6;background:#fff;font:16px Inter,sans-serif;color:var(--dark)}
+input:focus,select:focus{outline:none;border-color:var(--dark)}
+.btn{background:var(--red);color:var(--dark);border:0;font:700 16px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:13px 26px;cursor:pointer}
+.btn:hover{background:#ff5f6c}.btn.sec{background:var(--dark);color:var(--light)}.btn.ghost{background:transparent;border:2px solid var(--dark);color:var(--dark)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.err{color:#B0242F;font-weight:600;margin-top:10px;min-height:20px}
+.box{background:var(--dark2);color:var(--light);padding:14px 18px;border-left:4px solid var(--red)}
+.tag{display:inline-block;font:600 14px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:5px 12px}
+.ok{background:var(--ok);color:#F4FBF7}.warn{background:var(--warn);color:var(--dark)}.bad{background:var(--red);color:var(--dark)}
+.big{font:700 72px/1 Oswald,sans-serif}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--dark);color:var(--light);font:600 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.06em;text-align:left;padding:10px 12px}
+td{padding:9px 12px;border-bottom:1px solid #D3CEC6;vertical-align:top}
+.mono{font-family:'JetBrains Mono',monospace;font-size:13px}
+.plus{color:var(--ok);font-weight:700}.minus{color:#B0242F;font-weight:700}.zero{color:var(--muted);font-weight:700}
+ul.recs{margin:8px 0 0;padding-left:20px}ul.recs li{margin-bottom:6px}
+.bar{height:22px;background:#D9D4CB;position:relative}.bar i{position:absolute;inset:0 auto 0 0;background:var(--dark)}
+.hint{font-size:14px;color:var(--muted)}
+.hide{display:none}
+.login{max-width:440px;margin:40px auto}
+.fade{animation:f .35s ease both}@keyframes f{from{opacity:0;transform:translateY(8px)}}
+</style></head><body>
+<header><h1>Torneo de <span>Valorant</span></h1><span class="user" id="who"></span>
+<nav id="nav" class="hide"><button data-v="armar">Armar torneo</button><button data-v="historial">Historial</button><button data-v="stats">Estadísticas</button><button data-v="reglas">Ver reglas</button><button data-v="salir">Cerrar sesión</button></nav></header>
+<main>
+<div class="flow" id="flow"><span data-f="acceso">Acceso</span><span data-f="armar">Consulta</span><span data-f="resultado">Reglas → Score → Resultado</span><span data-f="historial">Historial</span><span data-f="stats">Estadísticas</span></div>
+
+<section id="v-acceso" class="login">
+<div class="card"><h2 style="font-size:26px;margin-bottom:6px">Acceso</h2>
+<p class="hint">Cada organizador tiene su usuario y su propio historial.</p>
+<label>Usuario</label><input id="lu" autocomplete="off">
+<label>Clave</label><input id="lc" type="password">
+<label>Nombre (solo para registrarse)</label><input id="ln">
+<div class="row" style="margin-top:18px"><button class="btn" id="bLogin">Iniciar sesión</button><button class="btn ghost" id="bReg">Registrarse</button></div>
+<div class="err" id="lerr"></div></div></section>
+
+<section id="v-armar" class="hide">
+<div class="row" style="justify-content:space-between;margin-bottom:16px"><h2 style="font-size:30px">Armar torneo (nueva consulta)</h2>
+<div class="row"><span class="hint">Cargar ejemplo:</span><button class="btn ghost" data-caso="1">Caso 1</button><button class="btn ghost" data-caso="2">Caso 2</button><button class="btn ghost" data-caso="3">Ideal</button></div></div>
+<div class="grid" id="eqs"></div>
+<div class="grid" id="sls" style="margin-top:16px"></div>
+<div class="row" style="margin-top:8px"><button class="btn" id="bArmar">Armar torneo</button><span class="err" id="aerr"></span></div>
+</section>
+
+<section id="v-resultado" class="hide"></section>
+<section id="v-historial" class="hide"></section>
+<section id="v-stats" class="hide"></section>
+<section id="v-reglas" class="hide"></section>
+</main>
+<script>
+const CONFIG = {"reglas": [{"nombre": "Partida 1 con sala asignada", "condiciones": [{"variable": "sala_p1_asignada", "operador": "==", "valor": true}], "impacto": 20, "recomendacion": ""}, {"nombre": "Partida 1 sin sala", "condiciones": [{"variable": "sala_p1_asignada", "operador": "==", "valor": false}], "impacto": -30, "recomendacion": "La partida 1 no tiene sala: registrar una sala en su turno o mover un equipo de turno."}, {"nombre": "Partida 2 con sala asignada", "condiciones": [{"variable": "sala_p2_asignada", "operador": "==", "valor": true}], "impacto": 20, "recomendacion": ""}, {"nombre": "Partida 2 sin sala", "condiciones": [{"variable": "sala_p2_asignada", "operador": "==", "valor": false}], "impacto": -30, "recomendacion": "La partida 2 no tiene sala: registrar una sala en su turno o mover un equipo de turno."}, {"nombre": "Sala 1 con menos de 6 PCs (no funciona)", "condiciones": [{"variable": "pcs_sala1", "operador": "<", "valor": 6}], "impacto": -150, "recomendacion": "La sala 1 tiene menos de 6 PCs: no funciona, hacen falta como minimo 6."}, {"nombre": "Sala 1 con 6 a 9 PCs", "condiciones": [{"variable": "pcs_sala1", "operador": ">=", "valor": 6}, {"variable": "pcs_sala1", "operador": "<", "valor": 10}], "impacto": -10, "recomendacion": "La sala 1 tiene entre 6 y 9 PCs: funciona pero queda justa, sumar PCs hasta llegar a 10."}, {"nombre": "Sala 1 con exactamente 10 PCs", "condiciones": [{"variable": "pcs_sala1", "operador": "==", "valor": 10}], "impacto": 25, "recomendacion": ""}, {"nombre": "Sala 1 con mas de 10 PCs", "condiciones": [{"variable": "pcs_sala1", "operador": ">", "valor": 10}], "impacto": 15, "recomendacion": "La sala 1 tiene mas de 10 PCs: alcanza con 10, las demas quedan sin uso."}, {"nombre": "Sala 2 con menos de 6 PCs (no funciona)", "condiciones": [{"variable": "pcs_sala2", "operador": "<", "valor": 6}], "impacto": -150, "recomendacion": "La sala 2 tiene menos de 6 PCs: no funciona, hacen falta como minimo 6."}, {"nombre": "Sala 2 con 6 a 9 PCs", "condiciones": [{"variable": "pcs_sala2", "operador": ">=", "valor": 6}, {"variable": "pcs_sala2", "operador": "<", "valor": 10}], "impacto": -10, "recomendacion": "La sala 2 tiene entre 6 y 9 PCs: funciona pero queda justa, sumar PCs hasta llegar a 10."}, {"nombre": "Sala 2 con exactamente 10 PCs", "condiciones": [{"variable": "pcs_sala2", "operador": "==", "valor": 10}], "impacto": 25, "recomendacion": ""}, {"nombre": "Sala 2 con mas de 10 PCs", "condiciones": [{"variable": "pcs_sala2", "operador": ">", "valor": 10}], "impacto": 15, "recomendacion": "La sala 2 tiene mas de 10 PCs: alcanza con 10, las demas quedan sin uso."}, {"nombre": "Las dos partidas comparten sala", "condiciones": [{"variable": "salas_compartidas", "operador": "==", "valor": true}], "impacto": -45, "recomendacion": "Las dos partidas usan la misma sala: separarlas en salas distintas o en turnos distintos."}, {"nombre": "Cada partida tiene su propia sala", "condiciones": [{"variable": "salas_compartidas", "operador": "==", "valor": false}], "impacto": 10, "recomendacion": ""}, {"nombre": "Equipo 1 con menos de 6 jugadores", "condiciones": [{"variable": "jugadores_equipo1", "operador": "<", "valor": 6}], "impacto": -150, "recomendacion": "El equipo 1 tiene menos de 6 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."}, {"nombre": "Equipo 1 con mas de 10 jugadores", "condiciones": [{"variable": "jugadores_equipo1", "operador": ">", "valor": 10}], "impacto": -150, "recomendacion": "El equipo 1 tiene mas de 10 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."}, {"nombre": "Equipo 2 con menos de 6 jugadores", "condiciones": [{"variable": "jugadores_equipo2", "operador": "<", "valor": 6}], "impacto": -150, "recomendacion": "El equipo 2 tiene menos de 6 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."}, {"nombre": "Equipo 2 con mas de 10 jugadores", "condiciones": [{"variable": "jugadores_equipo2", "operador": ">", "valor": 10}], "impacto": -150, "recomendacion": "El equipo 2 tiene mas de 10 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."}, {"nombre": "Equipo 3 con menos de 6 jugadores", "condiciones": [{"variable": "jugadores_equipo3", "operador": "<", "valor": 6}], "impacto": -150, "recomendacion": "El equipo 3 tiene menos de 6 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."}, {"nombre": "Equipo 3 con mas de 10 jugadores", "condiciones": [{"variable": "jugadores_equipo3", "operador": ">", "valor": 10}], "impacto": -150, "recomendacion": "El equipo 3 tiene mas de 10 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."}, {"nombre": "Equipo 4 con menos de 6 jugadores", "condiciones": [{"variable": "jugadores_equipo4", "operador": "<", "valor": 6}], "impacto": -150, "recomendacion": "El equipo 4 tiene menos de 6 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."}, {"nombre": "Equipo 4 con mas de 10 jugadores", "condiciones": [{"variable": "jugadores_equipo4", "operador": ">", "valor": 10}], "impacto": -150, "recomendacion": "El equipo 4 tiene mas de 10 jugadores: cada equipo debe tener entre 6 y 10 (6 jugando en simultaneo y hasta 4 suplentes)."}, {"nombre": "Ambas salas con 6 a 9 PCs", "condiciones": [{"variable": "pcs_sala1", "operador": ">=", "valor": 6}, {"variable": "pcs_sala1", "operador": "<", "valor": 10}, {"variable": "pcs_sala2", "operador": ">=", "valor": 6}, {"variable": "pcs_sala2", "operador": "<", "valor": 10}], "impacto": -5, "recomendacion": "Las dos salas tienen entre 6 y 9 PCs: funcionan, pero conviene llegar a 10 en las dos."}, {"nombre": "Ninguna partida tiene sala", "condiciones": [{"variable": "sala_p1_asignada", "operador": "==", "valor": false}, {"variable": "sala_p2_asignada", "operador": "==", "valor": false}], "impacto": -20, "recomendacion": "Ninguna partida tiene sala: el torneo no se puede realizar hasta registrar salas en los turnos de los equipos."}, {"nombre": "Partida 1 con 18 o mas jugadores en una sala con menos de 10 PCs", "condiciones": [{"variable": "sala_p1_asignada", "operador": "==", "valor": true}, {"variable": "pcs_sala_partida1", "operador": "<", "valor": 10}, {"variable": "jugadores_partida1", "operador": ">=", "valor": 18}], "impacto": -10, "recomendacion": "La partida 1 tiene 18 o mas jugadores y su sala tiene menos de 10 PCs: el plantel no entra completo, sumar PCs."}, {"nombre": "Partida 2 con 18 o mas jugadores en una sala con menos de 10 PCs", "condiciones": [{"variable": "sala_p2_asignada", "operador": "==", "valor": true}, {"variable": "pcs_sala_partida2", "operador": "<", "valor": 10}, {"variable": "jugadores_partida2", "operador": ">=", "valor": 18}], "impacto": -10, "recomendacion": "La partida 2 tiene 18 o mas jugadores y su sala tiene menos de 10 PCs: el plantel no entra completo, sumar PCs."}, {"nombre": "32 o mas jugadores y las dos salas con menos de 10 PCs", "condiciones": [{"variable": "total_jugadores", "operador": ">=", "valor": 32}, {"variable": "pcs_sala1", "operador": "<", "valor": 10}, {"variable": "pcs_sala2", "operador": "<", "valor": 10}], "impacto": -10, "recomendacion": "Hay 32 o mas jugadores en total y ninguna de las dos salas llega a 10 PCs: sumar PCs o reducir los planteles."}, {"nombre": "Score negativo (no se puede jugar)", "etapa": 2, "condiciones": [{"variable": "score", "operador": "<", "valor": 0}], "impacto": 0, "recomendacion": "El score es negativo: no se puede jugar hasta resolver las recomendaciones anteriores."}, {"nombre": "Score mejorable (entre 0 y 98)", "etapa": 2, "condiciones": [{"variable": "score", "operador": ">=", "valor": 0}, {"variable": "score", "operador": "<", "valor": 99}], "impacto": 0, "recomendacion": "El score esta entre 0 y 98: aplicando las recomendaciones anteriores se puede llegar a 99 o mas."}], "umbrales": [[99, "Se puede jugar bien"], [0, "Revisar"]], "por_debajo": "No se puede jugar"};
+// ---------- Persistencia (como usuarios.json) ----------
+let usuarios=[];try{usuarios=JSON.parse(localStorage.getItem('tv_usuarios')||'[]')}catch(e){}
+function guardar(){try{localStorage.setItem('tv_usuarios',JSON.stringify(usuarios))}catch(e){}}
+let actual=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---------- Lógica (misma que el programa en Python) ----------
+function buscarSala(salas,turno,excluir,pos){ if(pos>=salas.length)return null; const s=salas[pos];
+  if(s.turno===turno&&s.numero!==excluir)return s.numero; return buscarSala(salas,turno,excluir,pos+1);}
+function sumarJugadores(eq,pos){return pos>=eq.length?0:eq[pos].jugadores+sumarJugadores(eq,pos+1);}
+function pcsDeLaSala(salas,n){for(const s of salas)if(s.numero===n)return s.pcs;return 0;}
+function generarPartidas(eq,salas){const base=eq[0];let rival=null;
+  for(const e of eq.slice(1))if(rival===null&&e.turno===base.turno)rival=e; if(!rival)return [];
+  const rest=eq.slice(1).filter(e=>e!==rival); const t1=base.turno,t2=rest[0].turno;
+  const s1=buscarSala(salas,t1,null,0), s2=buscarSala(salas,t2,s1,0);
+  return [{a:base.nombre,b:rival.nombre,turno:t1,sala:s1,jugadores:base.jugadores+rival.jugadores},
+          {a:rest[0].nombre,b:rest[1].nombre,turno:t2,sala:s2,jugadores:rest[0].jugadores+rest[1].jugadores}];}
+function armarVariables(p,salas,eq){const v={sala_p1_asignada:p[0].sala!==null,sala_p2_asignada:p[1].sala!==null,
+  pcs_sala1:salas[0].pcs,pcs_sala2:salas[1].pcs,salas_compartidas:p[0].sala!==null&&p[0].sala===p[1].sala,
+  pcs_sala_partida1:pcsDeLaSala(salas,p[0].sala),pcs_sala_partida2:pcsDeLaSala(salas,p[1].sala),
+  jugadores_partida1:p[0].jugadores,jugadores_partida2:p[1].jugadores,total_jugadores:sumarJugadores(eq,0)};
+  eq.forEach((e,i)=>v['jugadores_equipo'+(i+1)]=e.jugadores);return v;}
+function comparar(v,op,r){return op==='=='?v===r:op==='!='?v!==r:op==='<'?v<r:op==='<='?v<=r:op==='>'?v>r:op==='>='?v>=r:false;}
+const cumpleCond=(c,v)=>(c.variable in v)&&comparar(v[c.variable],c.operador,c.valor);
+const cumpleRegla=(r,v)=>r.condiciones.every(c=>cumpleCond(c,v));
+const etapa=r=>r.etapa||1;
+function aplicar(reglas,v){let score=0;const ap=[],rec=[];for(const r of reglas)if(cumpleRegla(r,v)){score+=r.impacto;ap.push([r.nombre,r.impacto,etapa(r)]);if(r.recomendacion)rec.push(r.recomendacion);}return [score,ap,rec];}
+function evaluar(reglas,v){const[s1,a1,r1]=aplicar(reglas.filter(r=>etapa(r)===1),v);const[s2,a2,r2]=aplicar(reglas.filter(r=>etapa(r)===2),{...v,score:s1});return[s1+s2,a1.concat(a2),r1.concat(r2)];}
+function clasificar(s){for(const[m,t]of CONFIG.umbrales)if(s>=m)return t;return CONFIG.por_debajo;}
+const txtPartida=p=>`${p.a} vs ${p.b} (${p.turno}, ${p.sala===null?'sin sala':'Sala '+p.sala})`;
+const claseRes=t=>t===CONFIG.umbrales[0][1]?'ok':t===CONFIG.por_debajo?'bad':'warn';
+// ---------- Vistas ----------
+function ver(v){['acceso','armar','resultado','historial','stats','reglas'].forEach(x=>$('v-'+x).classList.toggle('hide',x!==v));
+  document.querySelectorAll('#flow span').forEach(s=>s.classList.toggle('on',s.dataset.f===v));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  $('v-'+v).classList.remove('fade');void $('v-'+v).offsetWidth;$('v-'+v).classList.add('fade');
+  if(v==='historial')verHistorial(); if(v==='stats')verStats(); if(v==='reglas')verReglas(); window.scrollTo(0,0);}
+const usuario=()=>usuarios.find(u=>u.usuario===actual);
+// Acceso
+$('bReg').onclick=()=>{const u=$('lu').value.trim().toLowerCase(),c=$('lc').value.trim(),n=$('ln').value.trim();
+  if(!u||!c||!n)return $('lerr').textContent='Error: completá usuario, clave y nombre.';
+  if(usuarios.find(x=>x.usuario===u))return $('lerr').textContent='Error: ese usuario ya existe.';
+  usuarios.push({id:usuarios.length+1,nombre:n,usuario:u,credenciales:{clave:c},consultas:[]});guardar();
+  $('lerr').style.color='var(--ok)';$('lerr').textContent='Usuario registrado. Ahora podés iniciar sesión.';};
+$('bLogin').onclick=()=>{$('lerr').style.color='';const u=$('lu').value.trim().toLowerCase(),c=$('lc').value.trim();
+  const x=usuarios.find(z=>z.usuario===u&&z.credenciales.clave===c); if(!x)return $('lerr').textContent='Error: usuario o clave incorrectos.';
+  actual=u;$('who').textContent='Bienvenido, '+x.nombre;$('nav').classList.remove('hide');ver('armar');};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{if(b.dataset.v==='salir'){actual=null;$('who').textContent='';$('nav').classList.add('hide');$('lc').value='';ver('acceso');}else ver(b.dataset.v);});
+// Formulario
+const turnoSel=id=>`<select id="${id}"><option>mañana</option><option>tarde</option></select>`;
+$('eqs').innerHTML=[1,2,3,4].map(i=>`<div class="card" style="margin:0"><h3 style="font-size:18px">Equipo ${i}</h3>
+<label>Nombre</label><input id="en${i}"><label>Jugadores (mínimo 6, ideal 10)</label><input id="ej${i}" type="number" min="1"><label>Turno</label>${turnoSel('et'+i)}</div>`).join('');
+$('sls').innerHTML=[1,2].map(i=>`<div class="card" style="margin:0"><h3 style="font-size:18px">Sala ${i}</h3>
+<label>Cantidad de PCs (mínimo 6, ideal 10)</label><input id="sp${i}" type="number" min="1"><label>Turno</label>${turnoSel('st'+i)}</div>`).join('');
+const CASOS={1:{e:[['A',8,'mañana'],['B',8,'mañana'],['C',10,'tarde'],['D',7,'tarde']],s:[[10,'mañana'],[8,'tarde']]},
+ 2:{e:[['A',4,'mañana'],['B',9,'tarde'],['C',9,'mañana'],['D',9,'tarde']],s:[[5,'mañana'],[8,'mañana']]},
+ 3:{e:[['A',10,'mañana'],['B',10,'mañana'],['C',8,'tarde'],['D',6,'tarde']],s:[[10,'mañana'],[10,'tarde']]}};
+document.querySelectorAll('[data-caso]').forEach(b=>b.onclick=()=>{const c=CASOS[b.dataset.caso];
+  c.e.forEach((e,i)=>{$('en'+(i+1)).value=e[0];$('ej'+(i+1)).value=e[1];$('et'+(i+1)).value=e[2];});
+  c.s.forEach((s,i)=>{$('sp'+(i+1)).value=s[0];$('st'+(i+1)).value=s[1];});$('aerr').textContent='';});
+$('bArmar').onclick=()=>{$('aerr').textContent='';const eq=[],salas=[];
+  for(let i=1;i<=4;i++){const n=$('en'+i).value.trim(),j=$('ej'+i).value.trim();
+    if(!n||n.includes(';'))return $('aerr').textContent=`Error: nombre del equipo ${i} inválido.`;
+    if(!/^\d+$/.test(j)||+j<=0)return $('aerr').textContent=`Error: jugadores del equipo ${i} debe ser un número mayor a 0.`;
+    eq.push({nombre:n,turno:$('et'+i).value,jugadores:+j});}
+  for(let i=1;i<=2;i++){const p=$('sp'+i).value.trim();if(!/^\d+$/.test(p)||+p<=0)return $('aerr').textContent=`Error: PCs de la sala ${i} debe ser un número mayor a 0.`;
+    salas.push({numero:i,pcs:+p,turno:$('st'+i).value});}
+  const partidas=generarPartidas(eq,salas);
+  if(!partidas.length)return $('aerr').textContent='No hay un rival del mismo turno para el equipo 1.';
+  const vars=armarVariables(partidas,salas,eq);const[score,ap,rec]=evaluar(CONFIG.reglas,vars);
+  const u=usuario();const c={id:u.consultas.length+1,partida_1:txtPartida(partidas[0]),partida_2:txtPartida(partidas[1]),
+    datos:{equipos:eq,salas},calculados:vars,reglas_aplicadas:ap,recomendaciones:rec,score,resultado:clasificar(score)};
+  u.consultas.push(c);guardar();mostrarConsulta(c,true);};
+function filaImpacto(a){const k=a[1]>0?'plus':a[1]<0?'minus':'zero';return `<tr><td class="${k} mono">${a[1]>0?'+':''}${a[1]}</td><td>${esc(a[0])}</td><td class="hint">etapa ${a[2]||1}</td></tr>`;}
+function mostrarConsulta(c,nueva){const v=c.calculados;const el=$('v-resultado');
+  el.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:16px"><h2 style="font-size:30px">Consulta #${c.id}</h2>
+  <div class="row"><button class="btn ghost" onclick="ver('armar')">Nueva consulta</button><button class="btn sec" onclick="ver('historial')">Ver historial</button></div></div>
+  <div class="grid"><div class="box"><div class="o" style="font-size:13px;color:#FF4655">Partida 1</div><div style="font-size:20px;margin-top:4px">${esc(c.partida_1)}</div></div>
+  <div class="box"><div class="o" style="font-size:13px;color:#FF4655">Partida 2</div><div style="font-size:20px;margin-top:4px">${esc(c.partida_2)}</div></div></div>
+  <div class="grid" style="margin-top:20px;grid-template-columns:2fr 1fr">
+  <div class="card"><h3 style="font-size:18px;margin-bottom:10px">Reglas aplicadas</h3><table><tr><th>Impacto</th><th>Regla</th><th>Etapa</th></tr>${c.reglas_aplicadas.map(filaImpacto).join('')}</table></div>
+  <div class="card"><h3 style="font-size:18px">Score</h3><div class="big" style="margin:10px 0">${c.score}</div><span class="tag ${claseRes(c.resultado)}">${esc(c.resultado)}</span>
+  <p class="hint" style="margin-top:16px">99 o más: Se puede jugar bien · 0 a 98: Revisar · negativo: No se puede jugar</p></div></div>
+  <div class="card"><h3 style="font-size:18px">Recomendaciones (${c.recomendaciones.length})</h3>${c.recomendaciones.length?`<ul class="recs">${c.recomendaciones.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:'<p class="hint">Sin recomendaciones.</p>'}</div>
+  ${v&&v.total_jugadores!==undefined?`<div class="card" style="border-color:var(--dark)"><h3 style="font-size:18px">Datos calculados que leen las reglas</h3><p class="mono" style="line-height:1.8">total_jugadores = ${v.total_jugadores} · jugadores_partida1 = ${v.jugadores_partida1} · jugadores_partida2 = ${v.jugadores_partida2} · pcs_sala_partida1 = ${v.pcs_sala_partida1} · pcs_sala_partida2 = ${v.pcs_sala_partida2} · salas_compartidas = ${v.salas_compartidas}</p></div>`:''}
+  ${nueva?'<p class="hint">Consulta guardada en el historial del usuario.</p>':''}`;ver('resultado');}
+function verHistorial(){const cs=usuario().consultas;$('v-historial').innerHTML=`<h2 style="font-size:30px;margin-bottom:16px">Historial</h2>`+
+  (cs.length?`<div class="card"><table><tr><th>#</th><th>Partida 1</th><th>Partida 2</th><th>Score</th><th>Resultado</th><th>Recs</th><th></th></tr>${cs.map((c,i)=>`<tr><td>${c.id}</td><td>${esc(c.partida_1)}</td><td>${esc(c.partida_2)}</td><td class="mono">${c.score}</td><td><span class="tag ${claseRes(c.resultado)}">${esc(c.resultado)}</span></td><td>${c.recomendaciones.length}</td><td><button class="btn ghost" style="padding:6px 12px;font-size:13px" onclick="mostrarConsulta(usuario().consultas[${i}])">Ver</button></td></tr>`).join('')}</table></div>
+  <div class="card" style="border-color:var(--dark)"><h3 style="font-size:18px">historial_${esc(actual)}.csv</h3><p class="hint">Así exporta el programa el historial (CSV propio, columnas separadas por ;):</p><pre class="mono" style="white-space:pre-wrap;margin:8px 0 0">${esc(['id;partida_1;partida_2;score;resultado;recomendaciones'].concat(cs.map(c=>[c.id,c.partida_1,c.partida_2,c.score,c.resultado,c.recomendaciones.join(' | ')].join(';'))).join('\n'))}</pre></div>`:'<p class="hint">Todavía no hay consultas. Armá un torneo.</p>');}
+function verStats(){const cs=usuario().consultas;const el=$('v-stats');if(!cs.length){el.innerHTML='<h2 style="font-size:30px">Estadísticas</h2><p class="hint">Todavía no hay consultas.</p>';return;}
+  const sc=cs.map(c=>c.score);const prom=Math.trunc(sc.reduce((a,b)=>a+b,0)/sc.length*100)/100;
+  const cuenta={};cs.forEach(c=>c.recomendaciones.forEach(r=>cuenta[r]=(cuenta[r]||0)+1));
+  const cats=CONFIG.umbrales.map(u=>u[1]).concat([CONFIG.por_debajo]);
+  const jug=cs.flatMap(c=>c.datos.equipos.map(e=>e.jugadores)),pcs=cs.flatMap(c=>c.datos.salas.map(s=>s.pcs));
+  const sinSala=cs.reduce((a,c)=>a+(c.calculados.sala_p1_asignada?0:1)+(c.calculados.sala_p2_asignada?0:1),0);
+  const avg=a=>Math.trunc(a.reduce((x,y)=>x+y,0)/a.length*100)/100;
+  el.innerHTML=`<h2 style="font-size:30px;margin-bottom:16px">Estadísticas</h2>
+  <div class="grid">${[['Consultas',cs.length],['Score promedio',prom],['Score máximo',Math.max(...sc)],['Score mínimo',Math.min(...sc)]].map(x=>`<div class="card"><div class="hint">${x[0]}</div><div class="big" style="font-size:52px">${x[1]}</div></div>`).join('')}</div>
+  <div class="card"><h3 style="font-size:18px;margin-bottom:12px">Resultados (porcentaje de consultas)</h3>${cats.map(t=>{const n=cs.filter(c=>c.resultado===t).length,p=Math.trunc(n*100/cs.length);return `<div class="row" style="margin-bottom:10px"><span style="width:190px"><span class="tag ${claseRes(t)}">${esc(t)}</span></span><div class="bar" style="flex:1"><i style="width:${p}%"></i></div><span class="mono" style="width:90px">${n} · ${p}%</span></div>`}).join('')}</div>
+  <div class="card"><h3 style="font-size:18px">Recomendaciones (veces que apareció cada una)</h3><ul class="recs">${Object.entries(cuenta).map(([r,n])=>`<li><b>${n} ×</b> ${esc(r)}</li>`).join('')||'<li>Ninguna</li>'}</ul></div>
+  <div class="card"><h3 style="font-size:18px">Variables del torneo</h3><p>Promedio de jugadores por equipo: <b>${avg(jug)}</b> (mín. ${Math.min(...jug)}, máx. ${Math.max(...jug)}) · Promedio de PCs por sala: <b>${avg(pcs)}</b> · Partidas sin sala: <b>${sinSala} de ${cs.length*2}</b> (${Math.trunc(sinSala*100/(cs.length*2))}%)</p></div>`;}
+function verReglas(){$('v-reglas').innerHTML=`<h2 style="font-size:30px;margin-bottom:6px">Reglas (reglas.json)</h2><p class="hint" style="margin-bottom:16px">Las reglas son datos: el motor las recorre y aplica las que cumplen todas sus condiciones.</p>
+  <div class="card"><table><tr><th>#</th><th>Regla</th><th>Condiciones</th><th>Impacto</th><th>Etapa</th></tr>${CONFIG.reglas.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.nombre)}</td><td class="mono">${r.condiciones.map(c=>esc(c.variable+' '+c.operador+' '+c.valor)).join('<br>Y ')}</td><td class="mono ${r.impacto>0?'plus':r.impacto<0?'minus':'zero'}">${r.impacto>0?'+':''}${r.impacto}</td><td>${etapa(r)}</td></tr>`).join('')}</table></div>`;}
+ver('acceso');
+</script></body></html>
